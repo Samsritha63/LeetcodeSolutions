@@ -1,11 +1,12 @@
 class Solution:
-    def maxArea(self, height: List[int]) -> int:
-        i, j = 0, len(height)-1
-        max_area = 0
-        while i < j:
-            max_area = max(max_area, (j-i)*min(height[i],height[j]))
-            if height[i] < height[j]:
-                i+=1
+    def maxArea(self, height: list[int]) -> int:
+        left, right = 0, len(height)-1
+        maxArea = 0
+        while (left<right):
+            currArea = (abs(right - left))* min(height[left],height[right])
+            maxArea = max(maxArea, currArea)
+            if height[left] < height[right]:
+                left+=1
             else:
-                j-=1
-        return max_area   
+                right-=1
+        return maxArea
